@@ -8,28 +8,28 @@
   color-scheme: light;
   --paper: #f6f3ee;
   --ink: #1c1917;
-  --muted: #5e574e;
-  --line: #e7e0d6;
-  --accent: #0f4c4a;
+  --fg: var(--ink);
+  --fg-soft: color-mix(in srgb, var(--ink) 78%, var(--paper));
+  --fg-muted: color-mix(in srgb, var(--ink) 66%, var(--paper));
+  --hairline: color-mix(in srgb, var(--ink) 16%, var(--paper));
+  --text-hero: clamp(1.7rem, 4.6vw, 3.25rem);
+  --text-section: clamp(1.5rem, 2.2vw, 2rem);
+  --space-section: clamp(3rem, 8vw, 6rem);
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
   --paper: #141311;
   --ink: #f4efe6;
-  --muted: #a89c8e;
-  --line: #3a342c;
-  --accent: #7dbaa8;
 }
 
 @theme inline {
   --color-paper: var(--paper);
-  --color-ink: var(--ink);
-  --color-muted: var(--muted);
-  --color-line: var(--line);
-  --color-accent: var(--accent);
-  --font-sans: var(--font-sans-kr), sans-serif;
-  --font-serif: var(--font-serif-kr), serif;
+  --color-fg: var(--fg);
+  --color-fg-soft: var(--fg-soft);
+  --color-fg-muted: var(--fg-muted);
+  --color-hairline: var(--hairline);
+  --font-sans: "Pretendard Variable", sans-serif;
 }
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
@@ -42,21 +42,63 @@
 
 html {
   background: var(--paper);
-  color: var(--ink);
+  color: var(--fg);
+}
+
+body {
+  background: var(--paper);
+  color: var(--fg);
+  font-family: var(--font-sans), sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0;
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 section {
   scroll-margin-top: 80px;
 }
 
-body {
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--font-sans), sans-serif;
+.section-block {
+  border-top: 1px solid var(--hairline);
+  padding-block: var(--space-section);
+}
+
+.hero-title {
+  font-size: var(--text-hero);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+.section-title {
+  font-size: var(--text-section);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+.hero-filter {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid var(--hairline);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: 0;
+  line-height: inherit;
+  cursor: pointer;
+}
+
+.hero-filter[aria-pressed="true"] {
+  border-bottom-color: var(--fg);
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--fg);
   outline-offset: 2px;
 }
 
@@ -85,5 +127,5 @@ body {
   clip-path: none;
   white-space: normal;
   background: var(--paper);
-  color: var(--ink);
+  color: var(--fg);
 }

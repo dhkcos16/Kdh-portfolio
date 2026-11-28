@@ -1,21 +1,10 @@
-import type { Metadata } from "next";
-import { Noto_Sans_KR, Noto_Serif_KR } from "next/font/google";
-import { profile } from "@/data/site";
+import type { Metadata, Viewport } from "next";
+import { fontPreload } from "@/data/font-preload";
+import { emailAddress, githubUrl, heroPlain, profile, site } from "@/data/site";
 import "./globals.css";
+import "./pretendard.css";
 
-const sans = Noto_Sans_KR({
-  subsets: ["latin"],
-  weight: "variable",
-  display: "swap",
-  variable: "--font-sans-kr",
-});
-
-const serif = Noto_Serif_KR({
-  subsets: ["latin"],
-  weight: "variable",
-  display: "swap",
-  variable: "--font-serif-kr",
-});
+const title = `${profile.name}, ${profile.role}`;
 
 const themeBoot = `(() => {
   try {
@@ -32,25 +21,80 @@ const themeBoot = `(() => {
   }
 })();`;
 
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  jobTitle: profile.role,
+  url: site.url,
+  email: emailAddress,
+  sameAs: [githubUrl],
+  worksFor: {
+    "@type": "Organization",
+    name: "인스웨이브",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f6f3ee" },
+    { media: "(prefers-color-scheme: dark)", color: "#141311" },
+  ],
+};
+
 export const metadata: Metadata = {
-  title: "김동휘 · 웹 퍼블리셔",
-  description: profile.intro,
+  metadataBase: new URL(site.url),
+  title,
+  description: heroPlain,
+  alternates: { canonical: "/" },
+  openGraph: {
+    title,
+    description: heroPlain,
+    url: "/",
+    siteName: profile.name,
+    locale: "ko_KR",
+    type: "website",
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: title,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description: heroPlain,
+    images: ["/og.png"],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="ko"
-      className={`${sans.variable} ${serif.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang="ko" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeBoot }} />
+        {fontPreload.map((href) => (
+          <link
+            key={href}
+            rel="preload"
+            href={href}
+            as="font"
+            type="font/woff2"
+            crossOrigin="anonymous"
+          />
+        ))}
       </head>
-      <body className="min-h-screen antialiased">
+      <body className="min-h-screen">
         <a href="#main" className="skip-link">
           본문으로 건너뛰기
         </a>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         {children}
       </body>
     </html>
