@@ -4,27 +4,22 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRef, type ReactNode } from "react";
+import { portfolioEase, prefersReducedMotion } from "@/components/motion-prefs";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
-
-function prefersReducedMotion() {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
 
 export function Reveal({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
-      if (prefersReducedMotion()) {
-        return;
-      }
+      const reduce = prefersReducedMotion();
 
       gsap.from(root.current, {
-        y: 16,
+        y: reduce ? 0 : 16,
         opacity: 0,
-        duration: 0.6,
-        ease: "power2.out",
+        duration: reduce ? 0.2 : 0.3,
+        ease: portfolioEase(),
         scrollTrigger: {
           trigger: root.current,
           start: "top 85%",

@@ -62,4 +62,4 @@
 
 ## 테마와 움직임
 
-헤더의 버튼이 라이트 모드와 다크 모드를 바꿉니다. 선택은 `localStorage`의 `theme` 키에 남습니다. 저장된 값이 없으면 `prefers-color-scheme`을 따릅니다. 화면이 그려지기 전에 `data-theme`을 정합니다. 본문 색은 `--paper`와 `--ink`에서 `color-mix()`로 만듭니다. 히어로 문장은 열릴 때 0.6초 동안 아래에서 제자리로 올라옵니다. 다른 구역은 스크롤로 화면에 들어올 때 한 번 올라옵니다. `prefers-reduced-motion: reduce`이면 움직이지 않고 글이 그대로 보입니다. 글꼴은 Pretendard Variable 서브셋이고 `font-display: swap`입니다.
+헤더의 버튼이 라이트 모드와 다크 모드를 바꿉니다. 선택은 `localStorage`의 `theme` 키에 남습니다. 저장된 값이 없으면 `prefers-color-scheme`을 따릅니다. 화면이 그려지기 전에 `data-theme`을 정합니다. 본문 색은 `--paper`와 `--ink`에서 `color-mix()`로 만듭니다. 히어로 문장은 열릴 때 0.3초 동안 아래에서 제자리로 올라옵니다. 다른 구역은 스크롤로 화면에 들어올 때 한 번 올라옵니다. 이징은 `cubic-bezier(0.23, 1, 0.32, 1)`입니다. `prefers-reduced-motion: reduce`이면 위치는 움직이지 않고 0.2초 동안 투명도만 바꿉니다. 글꼴은 Pretendard Variable 서브셋이고 `font-display: swap`입니다.
