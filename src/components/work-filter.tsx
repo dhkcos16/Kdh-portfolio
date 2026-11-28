@@ -11,6 +11,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { portfolioEase, prefersReducedMotion } from "@/components/motion-prefs";
 import {
   categoryLabel,
   type Project,
@@ -33,10 +34,6 @@ function useFilter() {
     throw new Error("WorkFilter 안에서만 필터를 씁니다.");
   }
   return value;
-}
-
-function prefersReducedMotion() {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
 function scrollToProjects() {
@@ -72,14 +69,12 @@ export function HeroSentence() {
 
   useGSAP(
     () => {
-      if (prefersReducedMotion()) {
-        return;
-      }
+      const reduce = prefersReducedMotion();
       gsap.from(root.current, {
-        y: 16,
+        y: reduce ? 0 : 16,
         opacity: 0,
-        duration: 0.6,
-        ease: "power2.out",
+        duration: reduce ? 0.2 : 0.3,
+        ease: portfolioEase(),
       });
     },
     { scope: root },
@@ -124,7 +119,7 @@ export function ProjectSection({ projects }: { projects: Project[] }) {
         <h2 className="section-title">프로젝트</h2>
         <button
           type="button"
-          className="hero-filter text-base"
+          className="tap hero-filter text-base"
           aria-pressed={category === null}
           aria-controls="project-list"
           onClick={() => choose(null)}
@@ -132,7 +127,7 @@ export function ProjectSection({ projects }: { projects: Project[] }) {
           전체 보기
         </button>
       </div>
-      <p className="mt-2 text-fg-muted" aria-live="polite">
+      <p className="nums mt-2 text-fg-muted" aria-live="polite">
         {label} {visible.length}건
       </p>
       <ul id="project-list" className="mt-2 grid gap-2 sm:grid-cols-2">
@@ -143,7 +138,7 @@ export function ProjectSection({ projects }: { projects: Project[] }) {
             <li key={project.id} className="flex flex-col gap-1 border border-hairline p-2">
               <p className="text-sm text-fg-muted">{categoryLabel[project.category]}</p>
               <h3 className="text-lg font-medium">{project.title}</h3>
-              <p className="text-sm text-fg-muted">{project.period}</p>
+              <p className="nums text-sm text-fg-muted">{project.period}</p>
               <p>{project.role}</p>
               {project.client ? <p>발주처 {project.client}</p> : null}
             </li>

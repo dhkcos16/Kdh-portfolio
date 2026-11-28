@@ -11,15 +11,15 @@ const frame = "mx-auto w-full max-w-4xl px-2";
 export default function Page() {
   return (
     <WorkFilter>
-      <header className="sticky top-0 z-10 border-b border-hairline bg-paper">
+      <header className="site-header sticky top-0 z-10 border-b border-hairline bg-paper">
         <div className={`${frame} flex flex-wrap items-center justify-between gap-2 py-2`}>
           <p>{profile.name}</p>
           <div className="flex flex-wrap items-center gap-2">
             <nav aria-label="페이지">
-              <ul className="flex flex-wrap gap-x-2 gap-y-1">
+              <ul className="flex flex-wrap gap-2">
                 {sectionIds.map((id) => (
                   <li key={id}>
-                    <a href={`#${id}`} className="underline underline-offset-2">
+                    <a href={`#${id}`} className="tap underline underline-offset-2">
                       {id}
                     </a>
                   </li>
@@ -47,7 +47,7 @@ export default function Page() {
             <dl className="mt-2 grid gap-1">
               <div className="grid gap-1 sm:grid-cols-[8rem_1fr]">
                 <dt className="text-fg-muted">경력</dt>
-                <dd>{profile.careerLength}</dd>
+                <dd className="nums">{profile.careerLength}</dd>
               </div>
               <div className="grid gap-1 sm:grid-cols-[8rem_1fr]">
                 <dt className="text-fg-muted">학력</dt>
@@ -69,7 +69,11 @@ export default function Page() {
                   <h3 className="font-medium">{group.group}</h3>
                   <ul className="mt-1 flex flex-wrap gap-1">
                     {group.items.map((item) => (
-                      <li key={item} className="border border-hairline px-1 py-1 text-sm">
+                      <li
+                        key={item}
+                        className="border border-hairline px-1 py-1 text-sm"
+                        translate={/^[\u0020-\u007E]+$/.test(item) ? "no" : undefined}
+                      >
                         {item}
                       </li>
                     ))}
@@ -90,7 +94,7 @@ export default function Page() {
                     aria-hidden="true"
                     className="absolute top-1 -left-1 size-1 rounded-full bg-fg"
                   />
-                  <p className="text-sm text-fg-muted">{item.period}</p>
+                  <p className="nums text-sm text-fg-muted">{item.period}</p>
                   <h3 className="mt-1 text-lg font-medium">{item.org}</h3>
                   <p className="mt-1">{item.detail}</p>
                   <ul className="mt-2 list-disc pl-3">
@@ -109,7 +113,11 @@ export default function Page() {
             <ul className="mt-2 grid gap-2">
               {contact.map((item) => (
                 <li key={item.kind}>
-                  <a href={item.href} className="underline underline-offset-2">
+                  <a
+                    href={item.href}
+                    className="tap underline underline-offset-2"
+                    translate="no"
+                  >
                     {item.label}
                   </a>
                 </li>
@@ -118,7 +126,7 @@ export default function Page() {
           </Reveal>
         </section>
       </main>
-      <footer className="border-t border-hairline">
+      <footer className="site-footer border-t border-hairline">
         <p className={`${frame} py-3 text-sm text-fg-muted`}>
           {profile.name} · {profile.role}
         </p>

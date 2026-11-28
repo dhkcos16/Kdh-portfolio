@@ -39,7 +39,7 @@ export function ThemeToggle() {
       type="button"
       aria-pressed={isDark}
       onClick={() => applyTheme(isDark ? "light" : "dark")}
-      className="border border-hairline bg-paper px-2 py-1 text-sm"
+      className="tap border border-hairline bg-paper px-2 py-1 text-sm"
     >
       <span className="inline dark:hidden">다크 모드</span>
       <span className="hidden dark:inline">라이트 모드</span>
