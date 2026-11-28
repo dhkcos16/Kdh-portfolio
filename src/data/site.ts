@@ -1,7 +1,16 @@
+import type { ProjectCategory } from "@/data/projects";
+
+export const site = {
+  // TODO: 도메인이 정해지면 이 값만 바꿉니다.
+  url: "https://todo.example",
+};
+
 export type Profile = {
   name: "김동휘";
   role: "웹 퍼블리셔";
-  intro: string;
+  careerLength: "웹 퍼블리싱 4년 8개월";
+  education: "명지대학교 경제학과";
+  certificate: "웹디자인기능사";
   about: string[];
 };
 
@@ -18,18 +27,37 @@ export type Experience = {
   points: string[];
 };
 
+export const emailAddress = "timeseller9@naver.com";
+export const githubUrl = "https://github.com/dhkcos16";
+
 export type Contact = {
   kind: "email" | "github";
   label: string;
   href: string;
-  todo: true;
 };
+
+export type HeroPart =
+  | { kind: "text"; text: string }
+  | { kind: "filter"; category: ProjectCategory; label: string };
+
+export const heroParts: HeroPart[] = [
+  { kind: "text", text: "김동휘는 인스웨이브 UX컨설팅팀의 웹 퍼블리셔이며, " },
+  { kind: "filter", category: "finance", label: "금융" },
+  { kind: "text", text: "과 " },
+  { kind: "filter", category: "edutech", label: "에듀테크" },
+  { kind: "text", text: " 퍼블리싱을 했습니다." },
+];
+
+export const heroPlain = heroParts
+  .map((part) => (part.kind === "text" ? part.text : part.label))
+  .join("");
 
 export const profile: Profile = {
   name: "김동휘",
   role: "웹 퍼블리셔",
-  intro:
-    "인스웨이브 UX컨설팅팀에서 웹 퍼블리싱을 합니다. 그 전에 웹 퍼블리싱을 4년 했습니다.",
+  careerLength: "웹 퍼블리싱 4년 8개월",
+  education: "명지대학교 경제학과",
+  certificate: "웹디자인기능사",
   about: [
     "인스웨이브 UX컨설팅팀에서 디자인 시스템과 테마, MFE 팝업과 컴포넌트를 퍼블리싱합니다.",
     "KRDS(디지털 정부서비스 UI/UX 가이드라인) 기준으로 접근성 퍼블리싱을 하고, HTML을 XML로 바꾸는 자동화를 합니다.",
@@ -69,25 +97,23 @@ export const experience: Experience[] = [
     ],
   },
   {
-    id: "prior",
-    period: "이전 4년",
-    org: "이전 경력",
-    detail: "웹 퍼블리싱",
-    points: ["웹 퍼블리싱 실무를 4년 했습니다."],
+    id: "chunjae",
+    period: "2021.09 ~ 2024.12",
+    org: "천재교과서 퍼블리싱",
+    detail: "팀원",
+    points: ["퍼블리싱"],
   },
 ];
 
 export const contact: Contact[] = [
   {
     kind: "email",
-    label: "TODO: 이메일",
-    href: "mailto:todo@example.com",
-    todo: true,
+    label: emailAddress,
+    href: `mailto:${emailAddress}`,
   },
   {
     kind: "github",
-    label: "TODO: GitHub",
-    href: "https://github.com/TODO",
-    todo: true,
+    label: "GitHub",
+    href: githubUrl,
   },
 ];
