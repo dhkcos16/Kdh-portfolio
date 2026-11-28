@@ -1,0 +1,128 @@
+import { Reveal } from "@/components/motion";
+import { ThemeToggle } from "@/components/theme-toggle";
+import { HeroSentence, ProjectSection, WorkFilter } from "@/components/work-filter";
+import { projects } from "@/data/projects";
+import { contact, experience, profile, skills } from "@/data/site";
+
+const sectionIds = ["소개", "기술", "프로젝트", "경력", "연락"] as const;
+
+const frame = "mx-auto w-full max-w-4xl px-2";
+
+export default function Page() {
+  return (
+    <WorkFilter>
+      <header className="sticky top-0 z-10 border-b border-hairline bg-paper">
+        <div className={`${frame} flex flex-wrap items-center justify-between gap-2 py-2`}>
+          <p>{profile.name}</p>
+          <div className="flex flex-wrap items-center gap-2">
+            <nav aria-label="페이지">
+              <ul className="flex flex-wrap gap-x-2 gap-y-1">
+                {sectionIds.map((id) => (
+                  <li key={id}>
+                    <a href={`#${id}`} className="underline underline-offset-2">
+                      {id}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <ThemeToggle />
+          </div>
+        </div>
+      </header>
+      <main id="main" tabIndex={-1} className={frame}>
+        <section aria-labelledby="hero-name" className="section-block border-t-0">
+          <HeroSentence />
+        </section>
+        <section id="소개" className="section-block">
+          <h2 className="section-title">소개</h2>
+          <Reveal>
+            <div className="mt-2 grid gap-2">
+              {profile.about.map((paragraph) => (
+                <p key={paragraph} className="max-w-prose">
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+            <dl className="mt-2 grid gap-1">
+              <div className="grid gap-1 sm:grid-cols-[8rem_1fr]">
+                <dt className="text-fg-muted">경력</dt>
+                <dd>{profile.careerLength}</dd>
+              </div>
+              <div className="grid gap-1 sm:grid-cols-[8rem_1fr]">
+                <dt className="text-fg-muted">학력</dt>
+                <dd>{profile.education}</dd>
+              </div>
+              <div className="grid gap-1 sm:grid-cols-[8rem_1fr]">
+                <dt className="text-fg-muted">자격</dt>
+                <dd>{profile.certificate}</dd>
+              </div>
+            </dl>
+          </Reveal>
+        </section>
+        <section id="기술" className="section-block">
+          <h2 className="section-title">기술</h2>
+          <Reveal>
+            <ul className="mt-2 grid gap-2">
+              {skills.map((group) => (
+                <li key={group.group}>
+                  <h3 className="font-medium">{group.group}</h3>
+                  <ul className="mt-1 flex flex-wrap gap-1">
+                    {group.items.map((item) => (
+                      <li key={item} className="border border-hairline px-1 py-1 text-sm">
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </section>
+        <ProjectSection projects={projects} />
+        <section id="경력" className="section-block">
+          <h2 className="section-title">경력</h2>
+          <Reveal>
+            <ol className="mt-2 ml-2 border-l border-hairline">
+              {experience.map((item) => (
+                <li key={item.id} className="relative pb-4 pl-3 last:pb-0">
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-1 -left-1 size-1 rounded-full bg-fg"
+                  />
+                  <p className="text-sm text-fg-muted">{item.period}</p>
+                  <h3 className="mt-1 text-lg font-medium">{item.org}</h3>
+                  <p className="mt-1">{item.detail}</p>
+                  <ul className="mt-2 list-disc pl-3">
+                    {item.points.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ol>
+          </Reveal>
+        </section>
+        <section id="연락" className="section-block">
+          <h2 className="section-title">연락</h2>
+          <Reveal>
+            <ul className="mt-2 grid gap-2">
+              {contact.map((item) => (
+                <li key={item.kind}>
+                  <a href={item.href} className="underline underline-offset-2">
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </section>
+      </main>
+      <footer className="border-t border-hairline">
+        <p className={`${frame} py-3 text-sm text-fg-muted`}>
+          {profile.name} · {profile.role}
+        </p>
+      </footer>
+    </WorkFilter>
+  );
+}
