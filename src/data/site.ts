@@ -2,7 +2,7 @@ import type { ProjectCategory } from "@/data/projects";
 
 export const site = {
   // TODO: 도메인이 정해지면 이 값만 바꿉니다.
-  url: "https://todo.example",
+  url: "https://kdh-portfolio-two.vercel.app",
 };
 
 export type Profile = {
