@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
 @theme {
   --spacing: 8px;
@@ -14,8 +16,27 @@
   --hairline: color-mix(in srgb, var(--ink) 16%, var(--paper));
   --text-hero: clamp(2.25rem, 5.6vw, 4.5rem);
   --text-section: clamp(1.875rem, 4vw, 3.25rem);
-  --font-display: "Paperlogy", "Pretendard Variable", sans-serif;
+  --font-display: var(--font-paperlogy), sans-serif;
   --space-section: clamp(3rem, 8vw, 6rem);
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--paper);
+  --secondary: color-mix(in srgb, var(--ink) 6%, var(--paper));
+  --secondary-foreground: var(--ink);
+  --muted: color-mix(in srgb, var(--ink) 6%, var(--paper));
+  --muted-foreground: var(--fg-muted);
+  --accent: color-mix(in srgb, var(--ink) 6%, var(--paper));
+  --accent-foreground: var(--ink);
+  --destructive: #9f3a32;
+  --border: var(--hairline);
+  --input: var(--hairline);
+  --ring: var(--ink);
+  --radius: 0px;
 }
 
 [data-theme="dark"] {
@@ -30,7 +51,33 @@
   --color-fg-soft: var(--fg-soft);
   --color-fg-muted: var(--fg-muted);
   --color-hairline: var(--hairline);
-  --font-sans: "Pretendard Variable", sans-serif;
+  --font-sans: var(--font-paperlogy), sans-serif;
+  --font-heading: var(--font-paperlogy), sans-serif;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
@@ -59,7 +106,7 @@ html {
 body {
   background: var(--paper);
   color: var(--fg);
-  font-family: var(--font-sans), sans-serif;
+  font-family: var(--font-sans);
   font-weight: 400;
   line-height: 1.6;
   letter-spacing: 0;
@@ -72,6 +119,7 @@ body {
 h1,
 h2,
 h3 {
+  font-family: var(--font-heading), sans-serif;
   text-wrap: balance;
 }
 
@@ -199,7 +247,6 @@ a {
 }
 
 .section-block {
-  border-top: 1px solid var(--hairline);
   padding-block: var(--space-section);
 }
 
@@ -337,5 +384,14 @@ button:not(.hero-filter):active {
   .slide-link:hover .slide-link-line[aria-hidden="true"],
   .slide-link:focus-visible .slide-link-line[aria-hidden="true"] {
     transform: translateY(0);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
   }
 }

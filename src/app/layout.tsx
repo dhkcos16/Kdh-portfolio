@@ -1,9 +1,24 @@
 import type { Metadata, Viewport } from "next";
-import { fontPreload } from "@/data/font-preload";
+import localFont from "next/font/local";
 import { emailAddress, githubUrl, heroPlain, profile, site } from "@/data/site";
 import "./globals.css";
-import "./paperlogy.css";
-import "./pretendard.css";
+
+const paperlogy = localFont({
+  src: [
+    {
+      path: "../fonts/paperlogy/Paperlogy-4Regular.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../fonts/paperlogy/Paperlogy-5Medium.woff2",
+      weight: "500",
+      style: "normal",
+    },
+  ],
+  variable: "--font-paperlogy",
+  display: "swap",
+});
 
 const title = `${profile.name}, ${profile.role}`;
 
@@ -74,19 +89,9 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ko" suppressHydrationWarning>
+    <html lang="ko" className={paperlogy.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeBoot }} />
-        {fontPreload.map((href) => (
-          <link
-            key={href}
-            rel="preload"
-            href={href}
-            as="font"
-            type="font/woff2"
-            crossOrigin="anonymous"
-          />
-        ))}
       </head>
       <body className="min-h-screen">
         <div className="column-rules" aria-hidden="true" />

@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { Button } from "@/components/ui/button";
 
 type Theme = "light" | "dark";
 
@@ -35,14 +36,15 @@ export function ThemeToggle() {
   const isDark = theme === "dark";
 
   return (
-    <button
+    <Button
       type="button"
+      variant="outline"
       aria-pressed={isDark}
       onClick={() => applyTheme(isDark ? "light" : "dark")}
-      className="tap border border-hairline bg-paper px-2 py-1 text-sm"
+      className="tap"
     >
       <span className="inline dark:hidden">다크 모드</span>
       <span className="hidden dark:inline">라이트 모드</span>
-    </button>
+    </Button>
   );
 }

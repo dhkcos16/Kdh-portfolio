@@ -14,6 +14,8 @@ import {
 } from "react";
 import { Reveal } from "@/components/motion";
 import { portfolioEase, prefersReducedMotion } from "@/components/motion-prefs";
+import { Card, CardTitle } from "@/components/ui/card";
+import { Toggle } from "@/components/ui/toggle";
 import {
   categoryLabel,
   type Project,
@@ -83,7 +85,7 @@ export function HeroSentence() {
   );
 
   return (
-    <div ref={root}>
+    <div ref={root} className="relative z-[1]">
       <h1 id="hero-name" className="hero-title">
         {heroParts.map((part, index) => {
           if (part.kind === "text") {
@@ -91,16 +93,15 @@ export function HeroSentence() {
           }
           const pressed = category === part.category;
           return (
-            <button
+            <Toggle
               key={part.category}
-              type="button"
               className="hero-filter"
-              aria-pressed={pressed}
+              pressed={pressed}
               aria-controls="project-list"
-              onClick={() => choose(part.category)}
+              onPressedChange={() => choose(part.category)}
             >
               {part.label}
-            </button>
+            </Toggle>
           );
         })}
       </h1>
@@ -127,15 +128,14 @@ export function ProjectSection({ projects }: { projects: Project[] }) {
     <section id="프로젝트" className="section-block">
       <div className="flex flex-wrap items-end justify-between gap-2">
         <ProjectHeading />
-        <button
-          type="button"
+        <Toggle
           className="tap hero-filter text-base"
-          aria-pressed={category === null}
+          pressed={category === null}
           aria-controls="project-list"
-          onClick={() => choose(null)}
+          onPressedChange={() => choose(null)}
         >
           전체 보기
-        </button>
+        </Toggle>
       </div>
       <Reveal>
         <p className="nums mt-2 text-fg-muted" aria-live="polite">
@@ -146,12 +146,14 @@ export function ProjectSection({ projects }: { projects: Project[] }) {
             <li className="sm:col-span-2">이 분류의 프로젝트가 없습니다.</li>
           ) : (
             visible.map((project) => (
-              <li key={project.id} className="flex flex-col gap-1 border border-hairline p-2">
-                <p className="text-sm text-fg-muted">{categoryLabel[project.category]}</p>
-                <h3 className="text-lg font-medium">{project.title}</h3>
-                <p className="nums text-sm text-fg-muted">{project.period}</p>
-                <p>{project.role}</p>
-                {project.client ? <p>발주처 {project.client}</p> : null}
+              <li key={project.id}>
+                <Card className="h-full">
+                  <p className="text-sm text-fg-muted">{categoryLabel[project.category]}</p>
+                  <CardTitle>{project.title}</CardTitle>
+                  <p className="nums text-sm text-fg-muted">{project.period}</p>
+                  <p>{project.role}</p>
+                  {project.client ? <p>발주처 {project.client}</p> : null}
+                </Card>
               </li>
             ))
           )}

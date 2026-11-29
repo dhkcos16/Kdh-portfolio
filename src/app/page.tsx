@@ -1,6 +1,9 @@
 import { Reveal } from "@/components/motion";
 import { SlideLink } from "@/components/slide-link";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { Badge } from "@/components/ui/badge";
+import { DotPattern } from "@/components/ui/dot-pattern";
+import { Separator } from "@/components/ui/separator";
 import { HeroSentence, ProjectSection, WorkFilter } from "@/components/work-filter";
 import { projects } from "@/data/projects";
 import { contact, experience, profile, skills } from "@/data/site";
@@ -12,7 +15,7 @@ const frame = "mx-auto w-full max-w-4xl px-2";
 export default function Page() {
   return (
     <WorkFilter>
-      <header className="site-header sticky top-0 z-10 border-b border-hairline bg-paper">
+      <header className="site-header sticky top-0 z-10 bg-paper">
         <div className={`${frame} flex flex-wrap items-center justify-between gap-2 py-2`}>
           <p>{profile.name}</p>
           <div className="flex flex-wrap items-center gap-2">
@@ -28,11 +31,22 @@ export default function Page() {
             <ThemeToggle />
           </div>
         </div>
+        <Separator />
       </header>
       <main id="main" tabIndex={-1} className={`page-main ${frame}`}>
-        <section aria-labelledby="hero-name" className="section-block border-t-0">
+        <section
+          aria-labelledby="hero-name"
+          className="section-block relative overflow-hidden"
+        >
+          <DotPattern
+            width={16}
+            height={16}
+            cr={1}
+            className="[mask-image:radial-gradient(ellipse_at_center,black_18%,transparent_72%)]"
+          />
           <HeroSentence />
         </section>
+        <Separator />
         <section id="소개" className="section-block">
           <Reveal lines>
             <h2 className="section-title">소개</h2>
@@ -61,6 +75,7 @@ export default function Page() {
             </dl>
           </Reveal>
         </section>
+        <Separator />
         <section id="기술" className="section-block">
           <Reveal lines>
             <h2 className="section-title">기술</h2>
@@ -70,14 +85,14 @@ export default function Page() {
               {skills.map((group) => (
                 <li key={group.group}>
                   <h3 className="font-medium">{group.group}</h3>
-                  <ul className="mt-1 flex flex-wrap gap-1">
+                  <ul className="mt-1 flex min-w-0 flex-wrap gap-1">
                     {group.items.map((item) => (
                       <li
                         key={item}
-                        className="border border-hairline px-1 py-1 text-sm"
+                        className="max-w-full"
                         translate={/^[\u0020-\u007E]+$/.test(item) ? "no" : undefined}
                       >
-                        {item}
+                        <Badge variant="outline">{item}</Badge>
                       </li>
                     ))}
                   </ul>
@@ -86,13 +101,15 @@ export default function Page() {
             </ul>
           </Reveal>
         </section>
+        <Separator />
         <ProjectSection projects={projects} />
+        <Separator />
         <section id="경력" className="section-block">
           <Reveal lines>
             <h2 className="section-title">경력</h2>
           </Reveal>
           <Reveal>
-            <ol className="mt-2 ml-2 border-l border-hairline">
+            <ol className="mt-2 ml-2 border-l border-border">
               {experience.map((item) => (
                 <li key={item.id} className="relative pb-4 pl-3 last:pb-0">
                   <span
@@ -112,6 +129,7 @@ export default function Page() {
             </ol>
           </Reveal>
         </section>
+        <Separator />
         <section id="연락" className="section-block">
           <Reveal lines>
             <h2 className="section-title">연락</h2>
@@ -129,7 +147,8 @@ export default function Page() {
           </Reveal>
         </section>
       </main>
-      <footer className="site-footer border-t border-hairline">
+      <footer className="site-footer">
+        <Separator />
         <p className={`${frame} py-3 text-sm text-fg-muted`}>
           {profile.name} · {profile.role}
         </p>
