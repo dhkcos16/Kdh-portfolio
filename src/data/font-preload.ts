@@ -1,4 +1,5 @@
 export const fontPreload = [
+  "/fonts/paperlogy/Paperlogy-5Medium.woff2",
   "/fonts/pretendard/PretendardVariable.subset.73.woff2",
   "/fonts/pretendard/PretendardVariable.subset.80.woff2",
   "/fonts/pretendard/PretendardVariable.subset.83.woff2",
