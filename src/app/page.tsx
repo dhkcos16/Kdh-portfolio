@@ -1,4 +1,5 @@
 import { Reveal } from "@/components/motion";
+import { SlideLink } from "@/components/slide-link";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Badge } from "@/components/ui/badge";
 import { DotPattern } from "@/components/ui/dot-pattern";
@@ -22,9 +23,7 @@ export default function Page() {
               <ul className="flex flex-wrap gap-2">
                 {sectionIds.map((id) => (
                   <li key={id}>
-                    <a href={`#${id}`} className="tap underline underline-offset-2">
-                      {id}
-                    </a>
+                    <SlideLink href={`#${id}`}>{id}</SlideLink>
                   </li>
                 ))}
               </ul>
@@ -34,7 +33,7 @@ export default function Page() {
         </div>
         <Separator />
       </header>
-      <main id="main" tabIndex={-1} className={frame}>
+      <main id="main" tabIndex={-1} className={`page-main ${frame}`}>
         <section
           aria-labelledby="hero-name"
           className="section-block relative overflow-hidden"
@@ -49,7 +48,9 @@ export default function Page() {
         </section>
         <Separator />
         <section id="소개" className="section-block">
-          <h2 className="section-title">소개</h2>
+          <Reveal lines>
+            <h2 className="section-title">소개</h2>
+          </Reveal>
           <Reveal>
             <div className="mt-2 grid gap-2">
               {profile.about.map((paragraph) => (
@@ -76,7 +77,9 @@ export default function Page() {
         </section>
         <Separator />
         <section id="기술" className="section-block">
-          <h2 className="section-title">기술</h2>
+          <Reveal lines>
+            <h2 className="section-title">기술</h2>
+          </Reveal>
           <Reveal>
             <ul className="mt-2 grid gap-2">
               {skills.map((group) => (
@@ -102,7 +105,9 @@ export default function Page() {
         <ProjectSection projects={projects} />
         <Separator />
         <section id="경력" className="section-block">
-          <h2 className="section-title">경력</h2>
+          <Reveal lines>
+            <h2 className="section-title">경력</h2>
+          </Reveal>
           <Reveal>
             <ol className="mt-2 ml-2 border-l border-border">
               {experience.map((item) => (
@@ -126,18 +131,16 @@ export default function Page() {
         </section>
         <Separator />
         <section id="연락" className="section-block">
-          <h2 className="section-title">연락</h2>
+          <Reveal lines>
+            <h2 className="section-title">연락</h2>
+          </Reveal>
           <Reveal>
             <ul className="mt-2 grid gap-2">
               {contact.map((item) => (
                 <li key={item.kind}>
-                  <a
-                    href={item.href}
-                    className="tap underline underline-offset-2"
-                    translate="no"
-                  >
+                  <SlideLink href={item.href} translate="no">
                     {item.label}
-                  </a>
+                  </SlideLink>
                 </li>
               ))}
             </ul>
@@ -148,6 +151,10 @@ export default function Page() {
         <Separator />
         <p className={`${frame} py-3 text-sm text-fg-muted`}>
           {profile.name} · {profile.role}
+        </p>
+        <p className="name-sign" aria-hidden="true">
+          <span>{profile.name}</span>
+          <span>{profile.name}</span>
         </p>
       </footer>
     </WorkFilter>

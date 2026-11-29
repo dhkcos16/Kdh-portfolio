@@ -5,12 +5,14 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   createContext,
+  memo,
   useContext,
   useMemo,
   useRef,
   useState,
   type ReactNode,
 } from "react";
+import { Reveal } from "@/components/motion";
 import { portfolioEase, prefersReducedMotion } from "@/components/motion-prefs";
 import { Card, CardTitle } from "@/components/ui/card";
 import { Toggle } from "@/components/ui/toggle";
@@ -107,6 +109,14 @@ export function HeroSentence() {
   );
 }
 
+const ProjectHeading = memo(function ProjectHeading() {
+  return (
+    <Reveal lines>
+      <h2 className="section-title">프로젝트</h2>
+    </Reveal>
+  );
+});
+
 export function ProjectSection({ projects }: { projects: Project[] }) {
   const { category, choose } = useFilter();
   const visible = category
@@ -117,7 +127,7 @@ export function ProjectSection({ projects }: { projects: Project[] }) {
   return (
     <section id="프로젝트" className="section-block">
       <div className="flex flex-wrap items-end justify-between gap-2">
-        <h2 className="section-title">프로젝트</h2>
+        <ProjectHeading />
         <Toggle
           className="tap hero-filter text-base"
           pressed={category === null}
@@ -127,26 +137,28 @@ export function ProjectSection({ projects }: { projects: Project[] }) {
           전체 보기
         </Toggle>
       </div>
-      <p className="nums mt-2 text-fg-muted" aria-live="polite">
-        {label} {visible.length}건
-      </p>
-      <ul id="project-list" className="mt-2 grid gap-2 sm:grid-cols-2">
-        {visible.length === 0 ? (
-          <li className="sm:col-span-2">이 분류의 프로젝트가 없습니다.</li>
-        ) : (
-          visible.map((project) => (
-            <li key={project.id}>
-              <Card className="h-full">
-                <p className="text-sm text-fg-muted">{categoryLabel[project.category]}</p>
-                <CardTitle>{project.title}</CardTitle>
-                <p className="nums text-sm text-fg-muted">{project.period}</p>
-                <p>{project.role}</p>
-                {project.client ? <p>발주처 {project.client}</p> : null}
-              </Card>
-            </li>
-          ))
-        )}
-      </ul>
+      <Reveal>
+        <p className="nums mt-2 text-fg-muted" aria-live="polite">
+          {label} {visible.length}건
+        </p>
+        <ul id="project-list" className="mt-2 grid gap-2 sm:grid-cols-2">
+          {visible.length === 0 ? (
+            <li className="sm:col-span-2">이 분류의 프로젝트가 없습니다.</li>
+          ) : (
+            visible.map((project) => (
+              <li key={project.id}>
+                <Card className="h-full">
+                  <p className="text-sm text-fg-muted">{categoryLabel[project.category]}</p>
+                  <CardTitle>{project.title}</CardTitle>
+                  <p className="nums text-sm text-fg-muted">{project.period}</p>
+                  <p>{project.role}</p>
+                  {project.client ? <p>발주처 {project.client}</p> : null}
+                </Card>
+              </li>
+            ))
+          )}
+        </ul>
+      </Reveal>
     </section>
   );
 }

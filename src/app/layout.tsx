@@ -94,6 +94,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: themeBoot }} />
       </head>
       <body className="min-h-screen">
+        <div className="column-rules" aria-hidden="true" />
         <a href="#main" className="skip-link">
           본문으로 건너뛰기
         </a>

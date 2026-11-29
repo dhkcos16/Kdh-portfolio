@@ -14,8 +14,9 @@
   --fg-soft: color-mix(in srgb, var(--ink) 78%, var(--paper));
   --fg-muted: color-mix(in srgb, var(--ink) 66%, var(--paper));
   --hairline: color-mix(in srgb, var(--ink) 16%, var(--paper));
-  --text-hero: clamp(1.7rem, 4.6vw, 3.25rem);
-  --text-section: clamp(1.5rem, 2.2vw, 2rem);
+  --text-hero: clamp(2.25rem, 5.6vw, 4.5rem);
+  --text-section: clamp(1.875rem, 4vw, 3.25rem);
+  --font-display: var(--font-paperlogy), sans-serif;
   --space-section: clamp(3rem, 8vw, 6rem);
   --background: var(--paper);
   --foreground: var(--ink);
@@ -169,43 +170,131 @@ a {
 }
 
 .site-footer {
+  position: relative;
+  z-index: 1;
   padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.page-main {
+  position: relative;
+  z-index: 1;
+}
+
+.column-rules {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background-image: linear-gradient(to right, var(--hairline) 0 1px, transparent 1px);
+  background-size: 25% 100%;
+  background-repeat: repeat-x;
+}
+
+@media (min-width: 768px) {
+  .column-rules {
+    background-size: calc(100% / 6) 100%;
+  }
+}
+
+.slide-link {
+  display: inline-block;
+  vertical-align: baseline;
+  text-decoration: none;
+}
+
+.slide-link-mask {
+  display: inline-grid;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.slide-link-line {
+  grid-area: 1 / 1;
+  display: block;
+  padding-bottom: 0.14em;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.12em;
+}
+
+.slide-link-line[aria-hidden="true"] {
+  transform: translateY(100%);
+  user-select: none;
+}
+
+.name-sign {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  overflow: hidden;
+  margin: 0;
+  padding: 4px 8px 8px;
+  color: color-mix(in srgb, var(--ink) 18%, var(--paper));
+  font-size: clamp(3rem, 13vw, 8.5rem);
+  line-height: 1.2;
+  pointer-events: none;
+  user-select: none;
+}
+
+.name-sign span {
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.name-sign span:last-child {
+  text-align: right;
 }
 
 .section-block {
   padding-block: var(--space-section);
 }
 
+.hero-title,
+.section-title,
+.name-sign {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
 .hero-title {
   font-size: var(--text-hero);
-  font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: 0;
+  /* Paperlogy ink is taller than the em box, so 1.2 is the tight stack that still clears the next line. */
+  line-height: 1.2;
 }
 
 .section-title {
   font-size: var(--text-section);
-  font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: 0;
+  line-height: 1.15;
+}
+
+.reveal-line-mask {
+  padding-block: 0.06em;
+  margin-block: -0.06em;
 }
 
 .hero-filter {
+  --filter-line: var(--hairline);
   display: inline-block;
   margin: 0;
   padding: 0;
   border: 0;
-  border-bottom: 2px solid var(--hairline);
-  background: transparent;
+  background-color: transparent;
+  background-image: linear-gradient(var(--filter-line), var(--filter-line));
+  background-repeat: no-repeat;
+  background-size: 100% 2px;
+  background-position: center calc(100% - 0.16em);
   color: inherit;
   font: inherit;
-  letter-spacing: 0;
+  letter-spacing: inherit;
   line-height: inherit;
   cursor: pointer;
 }
 
-.hero-filter[aria-pressed="true"] {
-  border-bottom-color: var(--fg);
+.hero-filter[aria-pressed="true"],
+.hero-filter:active {
+  --filter-line: var(--fg);
 }
 
 :focus-visible {
@@ -246,16 +335,25 @@ a {
     text-decoration-thickness: 2px;
   }
 
+  .slide-link:hover .slide-link-line,
+  .slide-link:focus-visible .slide-link-line {
+    text-decoration-thickness: 2px;
+  }
+
   button:not(.hero-filter):hover {
     background-color: color-mix(in srgb, var(--ink) 6%, var(--paper));
   }
 
   .hero-filter:hover {
-    border-bottom-color: var(--fg);
+    --filter-line: var(--fg);
   }
 }
 
 a:active {
+  text-decoration-thickness: 2px;
+}
+
+.slide-link:active .slide-link-line {
   text-decoration-thickness: 2px;
 }
 
@@ -264,12 +362,28 @@ button:not(.hero-filter):active {
 }
 
 .hero-filter:active {
-  border-bottom-color: var(--fg);
+  --filter-line: var(--fg);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   button:active {
     transform: scale(0.97);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .slide-link-line {
+    transition: transform 400ms var(--ease-out);
+  }
+
+  .slide-link:hover .slide-link-line,
+  .slide-link:focus-visible .slide-link-line {
+    transform: translateY(-100%);
+  }
+
+  .slide-link:hover .slide-link-line[aria-hidden="true"],
+  .slide-link:focus-visible .slide-link-line[aria-hidden="true"] {
+    transform: translateY(0);
   }
 }
 
